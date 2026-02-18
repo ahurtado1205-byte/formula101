@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formula 101 | Calculadora de Proyección Hotelera</title>
+    <meta name="description"
+        content="Calculadora ultra simple para proyectar ocupación, ingresos y reservas hoteleras.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- html2pdf.js library for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+    <div class="glow-overlay"></div>
+
+    <main class="container">
+        <header class="main-header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <h1>Formula <span class="accent">101</span></h1>
+            </div>
+            <div class="currency-toggle">
+                <span class="toggle-label">ARS</span>
+                <label class="switch">
+                    <input type="checkbox" id="currencyToggle" checked>
+                    <span class="slider round"></span>
+                </label>
+                <span class="toggle-label">USD</span>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section class="dashboard" id="dashboard">
+            <div class="stat-card" id="dash-capacity">
+                <p class="stat-label">Capacidad mensual</p>
+                <h2 class="stat-value">0</h2>
+                <p class="stat-unit">Roomnights</p>
+            </div>
+            <div class="stat-card" id="dash-revenue">
+                <p class="stat-label">Revenue al 100%</p>
+                <h2 class="stat-value">$ 0</h2>
+                <p class="stat-unit" id="dash-revenue-currency">USD</p>
+            </div>
+            <div class="stat-card highlight-warning" id="dash-res-70">
+                <p class="stat-label">Reservas al 70%</p>
+                <h2 class="stat-value">0</h2>
+                <p class="stat-unit">Totales</p>
+            </div>
+            <div class="stat-card highlight-warning" id="dash-res-day-70">
+                <p class="stat-label">Reservas/día al 70%</p>
+                <h2 class="stat-value">0</h2>
+                <p class="stat-unit">Por día</p>
+            </div>
+        </section>
+
+        <!-- Inputs Section -->
+        <section class="inputs-grid">
+            <div class="input-card">
+                <label for="units">Unidades</label>
+                <input type="number" id="units" placeholder="Ej: 16" min="1" step="1">
+                <span class="error-msg" id="error-units"></span>
+            </div>
+            <div class="input-card">
+                <label for="adr">ADR Aprox (<span class="currency-symbol">USD</span>)</label>
+                <input type="number" id="adr" placeholder="Ej: 400" min="0">
+                <span class="error-msg" id="error-adr"></span>
+            </div>
+            <div class="input-card">
+                <label for="days">Días del mes</label>
+                <input type="number" id="days" placeholder="Ej: 30" min="1" max="31">
+                <span class="error-msg" id="error-days"></span>
+            </div>
+            <div class="input-card">
+                <label for="avgStay">Estadía promedio</label>
+                <input type="number" id="avgStay" placeholder="Ej: 2" min="0.1" step="0.1">
+                <span class="error-msg" id="error-avgStay"></span>
+            </div>
+        </section>
+
+        <div class="actions-bar">
+            <button id="resetBtn" class="btn btn-secondary">Reset</button>
+            <div class="export-actions">
+                <button id="copyTsvBtn" class="btn btn-primary">Copiar tabla</button>
+                <button id="exportCsvBtn" class="btn btn-primary">Exportar CSV</button>
+                <button id="exportPdfBtn" class="btn btn-primary">Exportar PDF</button>
+                <button id="shareBtn" class="btn btn-accent">Compartir</button>
+            </div>
+        </div>
+
+        <!-- Share Modal -->
+        <div id="shareModal" class="modal">
+            <div class="modal-content glass">
+                <span class="close-modal">&times;</span>
+                <h3>Compartir Proyección</h3>
+                <p>Copia el enlace o usa las opciones de abajo:</p>
+                <div class="share-options">
+                    <button id="copyLinkBtn" class="btn btn-secondary">Copiar Enlace</button>
+                    <button id="whatsappShareBtn" class="btn btn-success">WhatsApp</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Section -->
+        <section class="table-container glass">
+            <table id="projectionTable">
+                <thead>
+                    <tr>
+                        <th>% OCC</th>
+                        <th>Roomnights</th>
+                        <th>Revenue</th>
+                        <th>RevPAR x mes</th>
+                        <th>Reservas</th>
+                        <th>RSVAS X DIA</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Filas generadas por JS -->
+                </tbody>
+            </table>
+        </section>
+
+        <footer class="main-footer">
+            <p class="note">Importante: analizar estacionalidad + demanda + producto + canales de distribución para
+                mayor precisión.</p>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
